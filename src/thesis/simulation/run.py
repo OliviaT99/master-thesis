@@ -9,6 +9,11 @@ Per replicate of an outcome cell (rho, nonlinear kind, score class, n_train):
      evaluated with smooth AND hard deployment), evaluated on the test cohort
      with the TRUE effect (no DR noise).
 
+Every candidate setting (gamma, kappa, alpha) is evaluated on test, with
+`selected` marking the one chosen on validation: analyses of the SELECTED method
+filter on it; value-vs-gamma curves use all rows. Arm 3's grid includes
+gamma = 0, so validation can fall back to plain CATE (as Frauen's grid does).
+
 Reference points per cost structure: the unrestricted oracle A_b(tau) and the
 in-class headroom ("Arm 3 on true tau"): budget PT-CATE with gamma = 1 trained
 on the true effect, same class and penalty, settings chosen on true validation
@@ -40,6 +45,7 @@ KAPPAS = (0.02, 0.05)
 Q = 0.3
 COSTS = ("homogeneous", "basket", "tiers", "effect_pos", "effect_neg")
 SEED = 20261205
+ARM4_REFERENCE_N = 100_000
 
 
 def default_cells():
@@ -92,8 +98,15 @@ def run_replicate(pool: Pool, cell: dict, rep: int, gammas=GAMMAS, kappas=KAPPAS
         import torch
         from thesis.arm2_arm3.arm4_frauen import fit_frauen_ptcate
         torch.set_num_threads(1)
+        # Frauen's config fixes epochs (tuned for n ~ 32k); at small n that leaves too few
+        # optimiser steps (pilot: gamma=0 PEHE 78.7e-4 at n=20k vs 8.1e-4 at 100k). Hold the
+        # number of steps at the n = 100k level, so Arm 4 is not handicapped by sample size.
+        factor = max(1, round(ARM4_REFERENCE_N / len(tr)))
+        from thesis.arm2_arm3.arm4_frauen import FRAUEN_REAL_DR_CONFIG as F
+        ov = {k: F[k] * factor for k in ("epoch_init", "epoch_prob", "epoch_combined")}
+        ov.update(arm4_overrides or {})
         for g in (0.0,) + tuple(gammas):
-            pred = fit_frauen_ptcate(Z[tr], G_tr, g, seed=rep, config_overrides=arm4_overrides)
+            pred = fit_frauen_ptcate(Z[tr], G_tr, g, seed=rep, config_overrides=ov)
             arm4[g] = {"va": pred(Z[va]), "te": pred(Z[te])}
 
     rows = []
@@ -120,12 +133,12 @@ def run_replicate(pool: Pool, cell: dict, rep: int, gammas=GAMMAS, kappas=KAPPAS
         # Reference points and baselines (no selection)
         rows.append(dict(cell=cell["cell"], rep=rep, cost=cs, arm="Oracle A_b(tau)", deploy="hard",
                          value=float(np.mean(hard_allocation(tau_te, c_te, Q) * tau_te)), spend=np.nan,
-                         treated=np.nan, pehe=0.0))
+                         treated=np.nan, pehe=0.0, selected=True))
         pi0 = np.full(len(te), min(1.0, Q / c_te.mean()))                     # uniform random treatment
         rows.append(dict(cell=cell["cell"], rep=rep, cost=cs, arm="B0 random", deploy="hard",
                          value=float(np.mean(pi0 * tau_te)), spend=float(np.mean(c_te * pi0)),
-                         treated=float(pi0.mean()), pehe=np.nan))
-        evaluate("B1 cost-only", np.ones(len(te)), None, {}, "none")
+                         treated=float(pi0.mean()), pehe=np.nan, selected=True))
+        evaluate("B1 cost-only", np.ones(len(te)), None, dict(selected=True), "none")
 
         # Candidate configurations per arm: (val_value, test score, T, extra)
         cands = {k: [] for k in ("Arm 1 predictive", "Arm 2 CATE", "Arm 2b CATE tuned for policy",
@@ -139,6 +152,8 @@ def run_replicate(pool: Pool, cell: dict, rep: int, gammas=GAMMAS, kappas=KAPPAS
             a2b, th2b, _ = tune_ridge_on_policy(Zd[tr], G_tr, Zd[va], G_va, c_va, Q, T)
             cands["Arm 2b CATE tuned for policy"].append((val_value(Zd[va] @ th2b, T), Zd[te] @ th2b, T,
                                                           dict(kappa=kappa, alpha=a2b)))
+            cands["Arm 3 budget PT-CATE"].append((val_value(Zd[va] @ theta2, T), Zd[te] @ theta2, T,
+                                                  dict(kappa=kappa, gamma=0.0, alpha=alpha, converged=True)))
             for g in tuple(gammas) + (1.0,):
                 try:
                     th, st = fit_budget_ptcate(Zd[tr], G_tr, c_tr, Q, g, T, alpha, theta2)
@@ -158,8 +173,10 @@ def run_replicate(pool: Pool, cell: dict, rep: int, gammas=GAMMAS, kappas=KAPPAS
         for arm, cl in cands.items():
             if not cl:
                 continue
-            _, score_te, T, extra = max(cl, key=lambda z: z[0])
-            evaluate(arm, score_te, T, extra, "none" if arm.startswith("Arm 1") else "cate")
+            best = max(range(len(cl)), key=lambda i: cl[i][0])
+            kind = "none" if arm.startswith(("Arm 1", "Headroom")) else "cate"   # headroom score scale is arbitrary
+            for i, (vv, score_te, T, extra) in enumerate(cl):
+                evaluate(arm, score_te, T, dict(extra, selected=(i == best), val_value=vv), kind)
 
     out = pd.DataFrame(rows)
     for k in ("rho", "kind", "klass", "n_train", "scale"):

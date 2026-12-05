@@ -78,6 +78,15 @@ def test_replicate_invariants(klass):
         assert (d.value <= oracle + 1e-12).all()                  # nothing beats the unrestricted oracle
         assert (d.spend.dropna() <= 0.3 + 1e-9).all()             # budget holds in every policy
     assert set(df.deploy) == {"hard", "smooth"}
+    sel = df[df.selected]
+    # exactly one selected setting per arm, cost and deployment mode
+    assert (sel.groupby(["cost", "arm", "deploy"]).size() == 1).all()
+    # Arm 3 can fall back to gamma = 0, so on validation it is never below Arm 2
+    a3 = df[(df.arm == "Arm 3 budget PT-CATE") & (df.deploy == "hard")]
+    a2 = df[(df.arm == "Arm 2 CATE") & (df.deploy == "hard")]
+    for cs in a3.cost.unique():
+        assert a3[a3.cost == cs].val_value.max() >= a2[a2.cost == cs].val_value.max() - 1e-15
+    assert (0.0 in set(a3.gamma)) and df.loc[df.arm.str.startswith("Headroom"), "pehe"].isna().all()
 
 
 def test_task_resumes_instead_of_recomputing(tmp_path):
