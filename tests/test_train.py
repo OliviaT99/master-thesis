@@ -100,3 +100,15 @@ def test_reference_temperature_survives_a_shrunk_gamma0_fit():
     assert T > 1e-4
     theta, stages = fit_budget_ptcate(Xd, G, c, 0.3, gamma=0.9, T=T, alpha=1e7, theta_init=theta0)
     assert stages[-1]["converged"] and stages[-1]["binding"]
+
+
+def test_arm2b_picks_the_policy_best_penalty():
+    from thesis.arm2_arm3.train import reference_temperature, tune_ridge_on_policy
+    Xtr, Gtr, ctr, tau_tr = misspecified(20000, 8)
+    Xva, Gva, cva, _ = misspecified(8000, 9)
+    Xd_tr, Xd_va = design(Xtr), design(Xva)
+    T = reference_temperature(tau_tr, ctr, 0.05)
+    alphas = np.logspace(0, 6, 7)
+    best, theta, table = tune_ridge_on_policy(Xd_tr, Gtr, Xd_va, Gva, cva, 0.3, T, alphas)
+    assert len(table) == 7 and best == table.loc[table.val_value_smooth.idxmax(), "alpha"]
+    assert np.allclose(theta, ridge_fit(Xd_tr, Gtr, best))

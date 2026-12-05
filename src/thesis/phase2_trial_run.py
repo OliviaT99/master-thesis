@@ -6,6 +6,7 @@ EXPLORATORY look at validation values. The test split is not read.
 
 Arms (decision D3 plus the supervisor's gamma = 1 request, 5 Dec 2026):
   B0 random, B1 cost-only, Arm 1 predictive mu1, Arm 2 ridge DR-CATE (gamma=0),
+  Arm 2b ridge DR-CATE with the penalty chosen on validation policy value,
   Arm 3 budget PT-CATE (gamma and kappa selected on validation),
   Arm 3b pure budget-policy learning (gamma = 1, same ridge penalty),
   Arm 4 Frauen PT-CATE + same allocator (gamma selected on validation).
@@ -31,7 +32,7 @@ import pandas as pd
 from sklearn.linear_model import RidgeCV
 
 from thesis.arm2_arm3.train import (DELTA_OVER_T, deploy, design, fit_budget_ptcate, reference_temperature,
-                                     ridge_fit)
+                                     ridge_fit, tune_ridge_on_policy)
 from thesis.evaluation.policy import CostModel, dr_value, hard_allocation, smooth_allocation
 from thesis.nuisance import NuisanceFit
 
@@ -94,6 +95,9 @@ def run(tr, va, propensity=0.4998, q=0.3, cost_ks=(0.0, 1.0), skip_arm4=False, a
             p1, _ = smooth_allocation(mu1_va, cva, q, T1, DELTA_OVER_T * T1)
             record(k, kappa, "Arm 1 predictive", None, {"smooth": p1, "hard": hard_allocation(mu1_va, cva, q)})
             record(k, kappa, "Arm 2 CATE", 0.0, deploy(theta0, Xd_va, cva, q, T))
+            a2b, th2b, _ = tune_ridge_on_policy(Xd_tr, Gtr, Xd_va, Gva, cva, q, T)
+            record(k, kappa, "Arm 2b CATE, penalty tuned for policy", 0.0, deploy(th2b, Xd_va, cva, q, T),
+                   dict(alpha=a2b))
             for gamma in list(gammas) + [1.0]:
                 arm = "Arm 3b pure policy (gamma=1)" if gamma == 1.0 else "Arm 3 budget PT-CATE"
                 try:

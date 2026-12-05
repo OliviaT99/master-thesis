@@ -148,3 +148,26 @@ def select_on_validation(Xtr, Gtr, ctr, Xva, Gva, cva, q, alpha, gammas, kappas,
     table = pd.DataFrame(rows)
     best = table.loc[table["val_value_smooth"].idxmax()]
     return table, fits, theta0, best
+
+
+RIDGE_ALPHAS = np.logspace(-2, 7, 37)
+
+
+def tune_ridge_on_policy(Xd_tr, Gtr, Xd_va, Gva, cva, q, T, alphas=RIDGE_ALPHAS):
+    """Arm 2b: ridge CATE whose penalty is chosen for DECISIONS, not for fit.
+
+    For each alpha, fit ridge on the training pseudo-outcomes (closed form) and
+    score the deployed smooth policy by its validation DR value. This is the
+    'just tune the CATE model's regularisation for policy value' baseline: if
+    budget PT-CATE (Arm 3) cannot beat it, its gain is a regularisation effect,
+    not a policy-targeting effect. Returns (alpha, theta, table).
+    """
+    rows, thetas = [], {}
+    for a in alphas:
+        th = ridge_fit(Xd_tr, Gtr, float(a))
+        p, _ = smooth_allocation(Xd_va @ th, cva, q, T, DELTA_OVER_T * T)
+        rows.append(dict(alpha=float(a), val_value_smooth=float(np.mean(p * Gva))))
+        thetas[float(a)] = th
+    table = pd.DataFrame(rows)
+    best = float(table.loc[table.val_value_smooth.idxmax(), "alpha"])
+    return best, thetas[best], table

@@ -26,7 +26,7 @@ def test_trial_run_end_to_end_without_arm4():
                     gammas=[0.5, 0.9], folds=3)
     v, sel = tables["values"], tables["selected"]
     arms = set(v.arm)
-    assert {"B0 random", "B1 cost-only", "Arm 1 predictive", "Arm 2 CATE",
+    assert {"B0 random", "B1 cost-only", "Arm 1 predictive", "Arm 2 CATE", "Arm 2b CATE, penalty tuned for policy",
             "Arm 3 budget PT-CATE", "Arm 3b pure policy (gamma=1)"} <= arms
     assert set(v.deploy) == {"smooth", "hard"}
     assert s["arm3_all_converged"] and s["arm3_seconds_per_fit_median"] > 0
