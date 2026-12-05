@@ -83,3 +83,20 @@ def test_select_on_validation_bookkeeping():
         p = deploy(theta0, design(Xva), cva, 0.3, f.T)["smooth"]
         row = table[(table.kappa == kappa) & (table.gamma == 0)].iloc[0]
         assert np.mean(p * Gva) == pytest.approx(row.val_value_smooth, abs=1e-15)
+
+
+def test_reference_temperature_survives_a_shrunk_gamma0_fit():
+    """Regression (5 Dec 2026): with homogeneous costs and a near-constant ridge fit,
+    the original D2 rule gave T ~ 1e-6 and calibration underflowed. T from a
+    class-independent reference score keeps training well posed."""
+    from thesis.arm2_arm3.train import reference_temperature
+    X, G, _, tau = misspecified(20000, 6)
+    c = np.ones(len(G))
+    Xd = design(X)
+    theta0 = ridge_fit(Xd, G, alpha=1e7)                          # shrunk to ~constant
+    assert np.ptp(Xd @ theta0) < 1e-3
+    ref = tau + np.random.default_rng(7).normal(0, 0.02, len(tau))  # stand-in for a T-learner
+    T = reference_temperature(ref, c, 0.02)
+    assert T > 1e-4
+    theta, stages = fit_budget_ptcate(Xd, G, c, 0.3, gamma=0.9, T=T, alpha=1e7, theta_init=theta0)
+    assert stages[-1]["converged"] and stages[-1]["binding"]
