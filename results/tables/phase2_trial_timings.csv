@@ -1,0 +1,33 @@
+step,seconds,fits
+nuisances (cross-fit),12.678010083007393,1
+Arm 2 ridge (alpha by GCV),0.4868675420002546,1
+Arm 4 Frauen fit gamma=0.0,9.380101665999973,1
+Arm 4 Frauen fit gamma=0.2,23.12062304097344,1
+Arm 4 Frauen fit gamma=0.4,23.072273958998267,1
+Arm 4 Frauen fit gamma=0.8,22.903633125009947,1
+Arm 4 Frauen fit gamma=0.9,23.266796582989627,1
+Arm 4 Frauen fit gamma=0.98,25.257973458996275,1
+Arm 3 fit k=0.0 kappa=0.02 gamma=0.2,4.252110707981046,1
+Arm 3 fit k=0.0 kappa=0.02 gamma=0.4,5.336989665986039,1
+Arm 3 fit k=0.0 kappa=0.02 gamma=0.8,6.437601415993413,1
+Arm 3 fit k=0.0 kappa=0.02 gamma=0.9,6.128306250000605,1
+Arm 3 fit k=0.0 kappa=0.02 gamma=0.98,7.461527333012782,1
+Arm 3 fit k=0.0 kappa=0.02 gamma=1.0,6.609830500005046,1
+Arm 3 fit k=0.0 kappa=0.05 gamma=0.2,3.2448935840220656,1
+Arm 3 fit k=0.0 kappa=0.05 gamma=0.4,4.788756166002713,1
+Arm 3 fit k=0.0 kappa=0.05 gamma=0.8,4.68183787498856,1
+Arm 3 fit k=0.0 kappa=0.05 gamma=0.9,4.31494399998337,1
+Arm 3 fit k=0.0 kappa=0.05 gamma=0.98,5.119027250009822,1
+Arm 3 fit k=0.0 kappa=0.05 gamma=1.0,3.787083082977915,1
+Arm 3 fit k=1.0 kappa=0.02 gamma=0.2,5.105813417001627,1
+Arm 3 fit k=1.0 kappa=0.02 gamma=0.4,8.617736292013433,1
+Arm 3 fit k=1.0 kappa=0.02 gamma=0.8,13.203074042015942,1
+Arm 3 fit k=1.0 kappa=0.02 gamma=0.9,10.10544045898132,1
+Arm 3 fit k=1.0 kappa=0.02 gamma=0.98,11.357104875001824,1
+Arm 3 fit k=1.0 kappa=0.02 gamma=1.0,13.281275166984415,1
+Arm 3 fit k=1.0 kappa=0.05 gamma=0.2,2.8693647919862997,1
+Arm 3 fit k=1.0 kappa=0.05 gamma=0.4,6.344554165989393,1
+Arm 3 fit k=1.0 kappa=0.05 gamma=0.8,7.909777541994117,1
+Arm 3 fit k=1.0 kappa=0.05 gamma=0.9,11.295752624981105,1
+Arm 3 fit k=1.0 kappa=0.05 gamma=0.98,6.682724500016775,1
+Arm 3 fit k=1.0 kappa=0.05 gamma=1.0,6.4375040419981815,1

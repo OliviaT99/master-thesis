@@ -1,0 +1,12 @@
+{
+  "n_train": 100019,
+  "n_validation": 40008,
+  "n_features": 34,
+  "ridge_alpha": 56234.13251903491,
+  "arm3_seconds_per_fit_median": 6.391029103993787,
+  "arm4_seconds_per_fit_median": 23.096448499985854,
+  "nuisance_seconds": 12.678010083007393,
+  "arm3_all_converged": true,
+  "ridge_alpha_at_grid_edge": false,
+  "failed_fits": 0
+}
