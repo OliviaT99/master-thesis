@@ -16,4 +16,4 @@ data/processed/
 
 results/models/
 
-*.egg-info/
+*.egg-info/data/simulation/
