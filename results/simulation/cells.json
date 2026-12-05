@@ -1,0 +1,130 @@
+[
+  {
+    "rho": 0.0,
+    "kind": "none",
+    "klass": "linear",
+    "n_train": 20000,
+    "scale": 0.02,
+    "cell": 0
+  },
+  {
+    "rho": 0.0,
+    "kind": "none",
+    "klass": "linear",
+    "n_train": 100000,
+    "scale": 0.02,
+    "cell": 1
+  },
+  {
+    "rho": 0.0,
+    "kind": "none",
+    "klass": "segment",
+    "n_train": 20000,
+    "scale": 0.02,
+    "cell": 2
+  },
+  {
+    "rho": 0.0,
+    "kind": "none",
+    "klass": "segment",
+    "n_train": 100000,
+    "scale": 0.02,
+    "cell": 3
+  },
+  {
+    "rho": 0.5,
+    "kind": "other",
+    "klass": "linear",
+    "n_train": 20000,
+    "scale": 0.02,
+    "cell": 4
+  },
+  {
+    "rho": 0.5,
+    "kind": "other",
+    "klass": "linear",
+    "n_train": 100000,
+    "scale": 0.02,
+    "cell": 5
+  },
+  {
+    "rho": 0.5,
+    "kind": "other",
+    "klass": "segment",
+    "n_train": 20000,
+    "scale": 0.02,
+    "cell": 6
+  },
+  {
+    "rho": 0.5,
+    "kind": "other",
+    "klass": "segment",
+    "n_train": 100000,
+    "scale": 0.02,
+    "cell": 7
+  },
+  {
+    "rho": 0.8,
+    "kind": "other",
+    "klass": "linear",
+    "n_train": 20000,
+    "scale": 0.02,
+    "cell": 8
+  },
+  {
+    "rho": 0.8,
+    "kind": "other",
+    "klass": "linear",
+    "n_train": 100000,
+    "scale": 0.02,
+    "cell": 9
+  },
+  {
+    "rho": 0.8,
+    "kind": "other",
+    "klass": "segment",
+    "n_train": 20000,
+    "scale": 0.02,
+    "cell": 10
+  },
+  {
+    "rho": 0.8,
+    "kind": "other",
+    "klass": "segment",
+    "n_train": 100000,
+    "scale": 0.02,
+    "cell": 11
+  },
+  {
+    "rho": 0.5,
+    "kind": "cutoff",
+    "klass": "linear",
+    "n_train": 20000,
+    "scale": 0.02,
+    "cell": 12
+  },
+  {
+    "rho": 0.5,
+    "kind": "cutoff",
+    "klass": "linear",
+    "n_train": 100000,
+    "scale": 0.02,
+    "cell": 13
+  },
+  {
+    "rho": 0.5,
+    "kind": "cutoff",
+    "klass": "segment",
+    "n_train": 20000,
+    "scale": 0.02,
+    "cell": 14
+  },
+  {
+    "rho": 0.5,
+    "kind": "cutoff",
+    "klass": "segment",
+    "n_train": 100000,
+    "scale": 0.02,
+    "cell": 15
+  }
+]
