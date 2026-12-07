@@ -18,3 +18,5 @@ results/models/
 
 *.egg-info/
 data/simulation/
+
+results/simulation/all_replicates.csv
