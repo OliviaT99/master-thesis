@@ -106,6 +106,6 @@ class LinearSmoothObjective:
             raise FloatingPointError(f"non-finite gradient at T = {self.T:.3e}")
         # Kish effective number of customers carrying gradient weight: small values
         # mean the smooth objective is close to the hard one and gradients are noisy.
-        sw = s.w.sum()
-        n_eff = sw ** 2 / np.sum(s.w ** 2) if sw > 0 else 0.0
+        m = s.w.max()                       # rescale: sums of tiny weights would underflow to 0/0
+        n_eff = float((s.w / m).sum() ** 2 / ((s.w / m) ** 2).sum()) if m > 0 else 0.0
         return J, dJ, dict(risk=risk, value=value, lam=s.lam, binding=s.binding, spend=s.spend, n_eff=n_eff)

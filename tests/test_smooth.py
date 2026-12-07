@@ -108,3 +108,14 @@ def test_input_validation():
         LinearSmoothObjective(X, G, -c, q, 0.01, 0.05, 0.5)
     with pytest.raises(ValueError):
         LinearSmoothObjective(X, G[:5], c, q, 0.01, 0.05, 0.5)
+
+
+def test_n_eff_is_finite_when_weights_are_tiny():
+    """Regression (7 Dec 2026): 45 'invalid value in scalar divide' warnings in the
+    full run came from sum(w)^2 / sum(w^2) underflowing to 0/0."""
+    n = 1000
+    X = np.column_stack([np.ones(n), np.linspace(-1, 1, n)])
+    obj = LinearSmoothObjective(X, np.full(n, 0.03), np.ones(n), 0.3, 1e-4, 5e-4, gamma=0.0)
+    with np.errstate(divide="raise", invalid="raise"):          # underflow in exp is benign
+        info = obj.value_and_grad(np.array([0.0, 1.0]))[2]
+    assert np.isfinite(info["n_eff"]) and info["n_eff"] >= 1
