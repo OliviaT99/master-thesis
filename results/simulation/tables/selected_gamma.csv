@@ -1,0 +1,33 @@
+arm,klass,n_train,rho,kind,0.0,0.2,0.4,0.8,0.9,0.98
+Arm 3 budget PT-CATE,linear,20000,0.0,none,0.34,0.15,0.14,0.08,0.08,0.21
+Arm 3 budget PT-CATE,linear,20000,0.5,cutoff,0.29,0.1,0.11,0.1,0.1,0.3
+Arm 3 budget PT-CATE,linear,20000,0.5,other,0.25,0.14,0.15,0.09,0.15,0.22
+Arm 3 budget PT-CATE,linear,20000,0.8,other,0.28,0.1,0.14,0.05,0.09,0.34
+Arm 3 budget PT-CATE,linear,100000,0.0,none,0.37,0.17,0.1,0.09,0.07,0.2
+Arm 3 budget PT-CATE,linear,100000,0.5,cutoff,0.29,0.11,0.05,0.16,0.11,0.28
+Arm 3 budget PT-CATE,linear,100000,0.5,other,0.35,0.09,0.08,0.1,0.13,0.25
+Arm 3 budget PT-CATE,linear,100000,0.8,other,0.29,0.1,0.18,0.08,0.16,0.19
+Arm 3 budget PT-CATE,segment,20000,0.0,none,0.31,0.09,0.08,0.05,0.04,0.43
+Arm 3 budget PT-CATE,segment,20000,0.5,cutoff,0.4,0.05,0.02,0.11,0.06,0.36
+Arm 3 budget PT-CATE,segment,20000,0.5,other,0.37,0.05,0.08,0.01,0.03,0.46
+Arm 3 budget PT-CATE,segment,20000,0.8,other,0.42,0.07,0.05,0.08,0.06,0.32
+Arm 3 budget PT-CATE,segment,100000,0.0,none,0.27,0.12,0.07,0.05,0.09,0.4
+Arm 3 budget PT-CATE,segment,100000,0.5,cutoff,0.25,0.06,0.08,0.09,0.1,0.42
+Arm 3 budget PT-CATE,segment,100000,0.5,other,0.39,0.1,0.05,0.04,0.06,0.36
+Arm 3 budget PT-CATE,segment,100000,0.8,other,0.28,0.02,0.09,0.08,0.07,0.46
+Arm 4 Frauen + allocator,linear,20000,0.0,none,0.15,0.12,0.06,0.12,0.12,0.43
+Arm 4 Frauen + allocator,linear,20000,0.5,cutoff,0.36,0.05,0.05,0.08,0.1,0.36
+Arm 4 Frauen + allocator,linear,20000,0.5,other,0.22,0.17,0.05,0.13,0.18,0.25
+Arm 4 Frauen + allocator,linear,20000,0.8,other,0.17,0.18,0.14,0.15,0.12,0.24
+Arm 4 Frauen + allocator,linear,100000,0.0,none,0.04,0.06,0.08,0.08,0.19,0.55
+Arm 4 Frauen + allocator,linear,100000,0.5,cutoff,0.06,0.1,0.04,0.14,0.18,0.48
+Arm 4 Frauen + allocator,linear,100000,0.5,other,0.16,0.06,0.05,0.09,0.16,0.48
+Arm 4 Frauen + allocator,linear,100000,0.8,other,0.15,0.07,0.04,0.15,0.15,0.44
+Arm 4 Frauen + allocator,segment,20000,0.0,none,0.14,0.08,0.08,0.09,0.16,0.45
+Arm 4 Frauen + allocator,segment,20000,0.5,cutoff,0.2,0.06,0.06,0.1,0.19,0.39
+Arm 4 Frauen + allocator,segment,20000,0.5,other,0.16,0.09,0.07,0.1,0.19,0.39
+Arm 4 Frauen + allocator,segment,20000,0.8,other,0.21,0.1,0.06,0.07,0.15,0.41
+Arm 4 Frauen + allocator,segment,100000,0.0,none,0.27,0.05,0.05,0.11,0.22,0.3
+Arm 4 Frauen + allocator,segment,100000,0.5,cutoff,0.15,0.11,0.11,0.13,0.21,0.29
+Arm 4 Frauen + allocator,segment,100000,0.5,other,0.13,0.11,0.06,0.16,0.22,0.32
+Arm 4 Frauen + allocator,segment,100000,0.8,other,0.18,0.08,0.05,0.18,0.2,0.31
